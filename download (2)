@@ -1,0 +1,17 @@
+# Required
+DISCORD_BOT_TOKEN=
+DISCORD_CLIENT_ID=
+
+# Optional: set this for instant guild-only slash-command updates.
+DISCORD_GUILD_ID=
+
+# Optional: comma-separated Discord owner IDs. The original owners are kept
+# in src/constants.js; this variable can add or replace them when needed.
+OWNER_IDS=
+
+# Optional fallback cookie. Prefer /set-cookie so the cookie is stored by the bot.
+ROBLOX_COOKIE=
+
+# Optional persistent storage directory. On Railway, attach a Volume and set
+# this to its mount path (for example /app/data).
+DATA_DIR=

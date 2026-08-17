@@ -10,6 +10,7 @@ join requests for Roblox group `997989226`.
 - `/glory-blue username` — assigns the blue Glory tag
 - `/glory-pink username` — assigns the pink Glory tag
 - `/glory-purple username` — assigns the purple Glory tag
+- `/glory-009 username` — assigns the 009 Glory tag
 - `/hmm username` — assigns the exact Roblox role at rank `250`
 - `/rolecheck username` — checks the current Glory role
 - `/roles` — lists Glory roles
@@ -37,10 +38,11 @@ checked before `/hmm` and `/tag-wipe`.
 ## Glory panel flow
 
 An admin runs `/glory-panel` in the channel where the panel should live. The
-panel message stays in that channel. A user presses **Start role request**, sends
-the Roblox username, sees the available blue, pink, and purple tags, and sends
-the exact displayed role name. The bot applies the role and leaves its result
-embed in the channel. The two user messages are deleted after 20 seconds.
+panel message stays in that channel. A user presses **req**, sends the Roblox
+username, sees the available `009 [TAG]`, `BLUE [TAG]`, `PINK [TAG]`, and
+`PURPLE [TAG]` tags, and sends the exact displayed role name. The bot applies
+the role, then deletes the temporary request messages and bot response embeds
+after 20 seconds. Only the panel message remains.
 
 The bot needs these Discord permissions in the panel channel:
 
