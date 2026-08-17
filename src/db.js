@@ -10,6 +10,7 @@ const defaults = {
   admins: {},
   blacklist: {},
   cookie: null,
+  tag_history: [],
 };
 
 function read() {
@@ -97,4 +98,17 @@ export function removeBlacklist(username) {
 export function getAllBlacklist() {
   return Object.values(read().blacklist)
     .sort((a, b) => b.addedAt - a.addedAt);
+}
+
+export function logTag(discordId, robloxUsername, tagName, groupId) {
+  const data = read();
+  data.tag_history.unshift({
+    discordId,
+    robloxUsername,
+    tagName,
+    groupId,
+    givenAt: Math.floor(Date.now() / 1000),
+  });
+  data.tag_history = data.tag_history.slice(0, 500);
+  write(data);
 }

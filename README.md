@@ -7,10 +7,14 @@ join requests for Roblox group `997989226`.
 
 ### Glory group `35914267`
 
+- `/glory-blue username` — assigns the blue Glory tag
+- `/glory-pink username` — assigns the pink Glory tag
+- `/glory-purple username` — assigns the purple Glory tag
 - `/hmm username` — assigns the exact Roblox role at rank `250`
 - `/rolecheck username` — checks the current Glory role
 - `/roles` — lists Glory roles
 - `/tag-wipe username` — resets a user to the base Glory role
+- `/glory-panel` — posts the persistent interactive tag panel
 
 ### Pending-request group `997989226`
 
@@ -29,6 +33,24 @@ join requests for Roblox group `997989226`.
 All Roblox role-changing and join-request commands require either a configured
 owner or a Discord user added through `/whitelist-admin`. The blacklist is
 checked before `/hmm` and `/tag-wipe`.
+
+## Glory panel flow
+
+An admin runs `/glory-panel` in the channel where the panel should live. The
+panel message stays in that channel. A user presses **Start role request**, sends
+the Roblox username, sees the available blue, pink, and purple tags, and sends
+the exact displayed role name. The bot applies the role and leaves its result
+embed in the channel. The two user messages are deleted after 20 seconds.
+
+The bot needs these Discord permissions in the panel channel:
+
+- View Channel
+- Send Messages
+- Embed Links
+- Manage Messages
+
+The **Message Content Intent** must also be enabled in the Discord Developer
+Portal because the panel reads the two short user messages.
 
 ## Setup
 
@@ -59,6 +81,8 @@ server or a `PORT` variable.
    starts the bot.
 4. For whitelist and blacklist data to survive redeploys, attach a Railway
    Volume mounted at `/app/data` and set `DATA_DIR=/app/data`.
+
+Enable the Discord **Message Content Intent** before using `/glory-panel`.
 
 If no Volume is attached, the bot still runs, but locally stored whitelist and
 blacklist data can reset when Railway recreates the service. The

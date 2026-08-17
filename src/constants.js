@@ -5,6 +5,12 @@ export const RANK_250 = 250;
 export const GROUP_NAME = 'Glory';
 export const ACCEPT_GROUP_NAME = 'Pending Requests';
 
+export const GLORY_TAGS = [
+  { name: 'glory-blue', label: 'BLUE', roleId: 358924088 },
+  { name: 'glory-pink', label: 'PINK', roleId: 360664063 },
+  { name: 'glory-purple', label: 'PURPLE', roleId: 383052037 },
+];
+
 const originalOwners = [
   '1511593106305450107',
   '1447017801360474143',

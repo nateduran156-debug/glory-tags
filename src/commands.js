@@ -3,6 +3,7 @@ import {
   ACCEPT_GROUP_ID,
   ACCEPT_GROUP_NAME,
   GLORY_GROUP_ID,
+  GLORY_TAGS,
   GROUP_NAME,
   OWNER_IDS,
   RANK_250,
@@ -14,6 +15,7 @@ import {
   getAllBlacklist,
   isAdmin,
   isBlacklisted,
+  logTag,
   removeAdmin,
   removeBlacklist,
   setCookie,
@@ -37,6 +39,7 @@ import {
   withThumbnail,
   warning,
 } from './ui.js';
+import { postPanel } from './panel.js';
 
 const isOwner = id => OWNER_IDS.has(id);
 const canManage = id => isOwner(id) || isAdmin(id);
@@ -69,7 +72,58 @@ function listFields(rows, emptyLabel) {
   return rows.map(row => ({ name: row.name, value: row.value }));
 }
 
+const gloryCommands = GLORY_TAGS.map(tag => ({
+  data: new SlashCommandBuilder()
+    .setName(tag.name)
+    .setDescription(`give the ${tag.label.toLowerCase()} Glory tag to a Roblox user`)
+    .addStringOption(option => option
+      .setName('username')
+      .setDescription('the Roblox username')
+      .setRequired(true)),
+  async execute(interaction) {
+    if (!requireAdmin(interaction)) {
+      return reply(interaction, failure('Admin only', 'You need to be on the admin whitelist.'), true);
+    }
+    await interaction.deferReply();
+    const username = interaction.options.getString('username', true).trim();
+    if (isBlacklisted(username)) {
+      return reply(interaction, warning('Blacklisted user', `**${cleanText(username)}** is blocked from receiving tags.`));
+    }
+
+    const user = await getUser(username).catch(() => null);
+    if (!user) return reply(interaction, userNotFound(username));
+
+    try {
+      await setRank(GLORY_GROUP_ID, user.id, tag.roleId);
+      logTag(interaction.user.id, user.name, tag.label, GLORY_GROUP_ID);
+      return replyForUser(interaction, success('Tag applied', `**${user.name}** — **${tag.label}** tag set.`), user.id);
+    } catch (error) {
+      return replyForUser(interaction, failure('Tag failed', error.message), user.id);
+    }
+  },
+}));
+
+const gloryPanelCommand = {
+  data: new SlashCommandBuilder()
+    .setName('glory-panel')
+    .setDescription('post the interactive Glory tag panel in this channel'),
+  async execute(interaction) {
+    if (!requireAdmin(interaction)) {
+      return reply(interaction, failure('Admin only', 'You need to be on the admin whitelist.'), true);
+    }
+    if (!interaction.channel?.isTextBased()) {
+      return reply(interaction, failure('Channel not supported', 'The panel must be posted in a text channel.'), true);
+    }
+
+    await interaction.deferReply({ ephemeral: true });
+    await postPanel(interaction.channel);
+    return reply(interaction, success('Panel posted', 'The persistent Glory tag panel is ready in this channel.'), true);
+  },
+};
+
 export const commands = [
+  gloryPanelCommand,
+  ...gloryCommands,
   {
     data: new SlashCommandBuilder()
       .setName('set-cookie')
