@@ -34,8 +34,7 @@ function panelRow() {
   return new ActionRowBuilder().addComponents(
     new ButtonBuilder()
       .setCustomId(PANEL_BUTTON_ID)
-      .setLabel('Start role request')
-      .setEmoji('🎯')
+      .setLabel('req')
       .setStyle(ButtonStyle.Primary),
   );
 }
@@ -44,7 +43,7 @@ export function panelPayload() {
   const tags = GLORY_TAGS.map(tag => `• ${tag.label}`).join('\n');
   const embed = new EmbedBuilder()
     .setColor(BLUE)
-    .setTitle('🎯 Glory Role Panel')
+    .setTitle('Panel')
     .setDescription('Use this panel to assign an approved Glory tag.')
     .addFields({
       name: 'Available tags',
@@ -54,7 +53,24 @@ export function panelPayload() {
   return { embeds: [embed], components: [panelRow()] };
 }
 
+function isPanelMessage(message) {
+  return message.author?.bot && message.components?.some(row =>
+    row.components?.some(component => component.customId === PANEL_BUTTON_ID),
+  );
+}
+
+async function removeExistingPanels(channel) {
+  if (!channel.messages?.fetch) return;
+
+  const messages = await channel.messages.fetch({ limit: 100 }).catch(() => null);
+  if (!messages) return;
+
+  const oldPanels = [...messages.values()].filter(isPanelMessage);
+  await Promise.all(oldPanels.map(message => message.delete().catch(() => null)));
+}
+
 export async function postPanel(channel) {
+  await removeExistingPanels(channel);
   return channel.send(panelPayload());
 }
 
@@ -62,6 +78,12 @@ function scheduleMessageDelete(message) {
   setTimeout(() => {
     message.delete().catch(() => {});
   }, SESSION_TTL);
+}
+
+async function sendTemporaryMessage(channel, payload) {
+  const sentMessage = await channel.send(payload);
+  scheduleMessageDelete(sentMessage);
+  return sentMessage;
 }
 
 function scheduleSessionExpiry(key, session) {
@@ -94,7 +116,7 @@ async function getAllowedRoles() {
 
 async function sendUserEmbed(channel, embed, userId) {
   const avatarUrl = await getUserAvatar(userId).catch(() => null);
-  return channel.send({ embeds: [withThumbnail(embed, avatarUrl)] });
+  return sendTemporaryMessage(channel, { embeds: [withThumbnail(embed, avatarUrl)] });
 }
 
 function roleFields(roles) {
@@ -145,7 +167,7 @@ export async function handlePanelMessage(message) {
     const user = await getUser(value).catch(() => null);
     if (!user) {
       sessions.delete(key);
-      await message.channel.send({
+      await sendTemporaryMessage(message.channel, {
         embeds: [failure('Roblox user not found', `No Roblox account matched **${cleanText(value)}**. Start again from the panel.`)],
       });
       return true;
@@ -173,7 +195,7 @@ export async function handlePanelMessage(message) {
   );
 
   if (!selectedRole) {
-    await message.channel.send({
+    await sendTemporaryMessage(message.channel, {
       embeds: [warning('Exact role required', 'That role was not in the displayed tag list. Type one of the listed role names exactly, or start again from the panel.')],
     });
     return true;

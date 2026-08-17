@@ -6,9 +6,10 @@ export const GROUP_NAME = 'Glory';
 export const ACCEPT_GROUP_NAME = 'Pending Requests';
 
 export const GLORY_TAGS = [
-  { name: 'glory-blue', label: 'BLUE', roleId: 358924088 },
-  { name: 'glory-pink', label: 'PINK', roleId: 360664063 },
-  { name: 'glory-purple', label: 'PURPLE', roleId: 383052037 },
+  { name: 'glory-009', label: '009 [TAG]', roleId: 800679036 },
+  { name: 'glory-blue', label: 'BLUE [TAG]', roleId: 358924088 },
+  { name: 'glory-pink', label: 'PINK [TAG]', roleId: 360664063 },
+  { name: 'glory-purple', label: 'PURPLE [TAG]', roleId: 383052037 },
 ];
 
 const originalOwners = [

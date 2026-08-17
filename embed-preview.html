@@ -1,1 +1,60 @@
-20
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Glory Embed</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #0b1020;
+      color: #eef5ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: radial-gradient(circle at 20% 8%, rgba(47, 128, 237, .2), transparent 34%), #0b1020;
+    }
+    .embed {
+      position: relative;
+      width: min(100%, 680px);
+      min-height: 235px;
+      padding: 28px 120px 24px 28px;
+      border-left: 6px solid #2f80ed;
+      border-radius: 14px;
+      background: #182a40;
+      box-shadow: 0 26px 90px rgba(0, 0, 0, .42), inset 0 1px rgba(255, 255, 255, .04);
+    }
+    .avatar {
+      position: absolute;
+      top: 25px;
+      right: 26px;
+      width: 62px;
+      height: 62px;
+      border: 3px solid #2f80ed;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #102a43;
+    }
+    h1 { margin: 0 0 12px; font-size: 26px; line-height: 1.2; }
+    p { margin: 0; color: #e3efff; font-size: 16px; line-height: 1.55; }
+    @media (max-width: 620px) {
+      body { padding: 14px; }
+      .embed { min-height: 250px; padding: 24px 96px 22px 22px; }
+      .avatar { top: 22px; right: 20px; width: 54px; height: 54px; }
+    }
+  </style>
+</head>
+<body>
+  <article class="embed">
+    <img class="avatar" src="preview-roblox-avatar.png" alt="trac1ngs Roblox avatar">
+    <h1>✅ Rank applied</h1>
+    <p><strong>trac1ngs</strong> now has <strong>Glory Operative</strong>.</p>
+  </article>
+</body>
+</html>

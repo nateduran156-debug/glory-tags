@@ -38,7 +38,8 @@ checked before `/hmm` and `/tag-wipe`.
 ## Glory panel flow
 
 An admin runs `/glory-panel` in the channel where the panel should live. The
-panel message stays in that channel. A user presses **req**, sends the Roblox
+command removes older panel messages in that channel before posting the current
+one. The panel message stays in that channel. A user presses **req**, sends the Roblox
 username, sees the available `009 [TAG]`, `BLUE [TAG]`, `PINK [TAG]`, and
 `PURPLE [TAG]` tags, and sends the exact displayed role name. The bot applies
 the role, then deletes the temporary request messages and bot response embeds
